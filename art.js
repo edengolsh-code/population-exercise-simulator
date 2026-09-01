@@ -14,6 +14,10 @@ window.ART = (function () {
   const head = (skin = "#e8b48c") =>
     `<circle cx="50" cy="40" r="15" fill="${skin}"/>`;
 
+  // אייקוני UI אחידים (תוכנית 07): viewBox 24, קו 1.8, currentColor, קצוות עגולים
+  const I = (body) =>
+    `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${body}</svg>`;
+
   return {
     /* ---- 1. אתר ההרס: רקע הסצנה ---- */
     scene: `
@@ -248,5 +252,47 @@ window.ART = (function () {
     <polygon points="33,36 39,36 36,42" fill="currentColor"/>
   </g>
 </svg>`,
+
+    /* ===== אייקוני UI (תוכנית 07) — chrome בלבד, לא אמנות הזירה ===== */
+    icons: {
+      /* כניסות ותפקידים */
+      settings: I(`<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/>`),
+      users: I(`<circle cx="9" cy="8" r="3.2"/><path d="M3.2 20c.4-3.3 2.7-5 5.8-5s5.4 1.7 5.8 5"/><path d="M15.5 5.4a3.2 3.2 0 0 1 0 5.9"/><path d="M17.5 15.3c2 .6 3.1 2.2 3.3 4.7"/>`),
+      target: I(`<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.8"/><circle cx="12" cy="12" r="1.2"/>`),
+      police: I(`<circle cx="12" cy="10.8" r="3"/><path d="M5.5 20.5c.5-3.3 3-5 6.5-5s6 1.7 6.5 5"/><path d="M8.1 8.2h7.8"/><path d="M8.6 8.2a3.6 2.9 0 0 1 6.8 0"/>`),
+      firefighter: I(`<circle cx="12" cy="11" r="3"/><path d="M5.5 20.5c.5-3.3 3-5 6.5-5s6 1.7 6.5 5"/><path d="M6.4 8.6h11.2"/><path d="M8 8.6a4 3.2 0 0 1 8 0"/><rect x="10.9" y="5" width="2.2" height="2.4" rx=".5"/>`),
+      medic: I(`<circle cx="12" cy="7.8" r="3"/><path d="M5.5 20.5c.5-3.6 3-5.4 6.5-5.4s6 1.8 6.5 5.4"/><path d="M12 12.6v4M10 14.6h4"/>`),
+      engineer: I(`<circle cx="12" cy="11.2" r="3"/><path d="M5.5 20.5c.5-3.3 3-5 6.5-5s6 1.7 6.5 5"/><path d="M6.6 9h10.8"/><path d="M7.8 9a4.2 3.8 0 0 1 8.4 0"/><path d="M12 5.2V9"/>`),
+      zaka: I(`<circle cx="12" cy="6.8" r="2.8"/><path d="M8.2 11.4h7.6l.8 2v7H7.4v-7z"/><path d="M8.6 13.2l3.4 2.8 3.4-2.8"/>`),
+      municipality: I(`<path d="M4.5 9.5L12 5l7.5 4.5"/><path d="M5.5 9.5v9M18.5 9.5v9"/><path d="M9 12v6.5M12 12v6.5M15 12v6.5"/><path d="M4 18.5h16"/>`),
+      /* מקורות מידע בזירה */
+      camera: I(`<rect x="4" y="6" width="13" height="6" rx="1.5"/><circle cx="14.2" cy="9" r="1.2"/><path d="M8.5 12v3.5H4.5"/><path d="M17 9h3"/>`),
+      hospital: I(`<rect x="4.5" y="7.5" width="15" height="13" rx="1"/><path d="M10.5 20.5v-4h3v4"/><path d="M12 10.2v4M10 12.2h4"/><path d="M4.5 7.5L12 3.5l7.5 4"/>`),
+      tent: I(`<path d="M12 4.5L3 19.5h18L12 4.5z"/><path d="M12 9.5l3.4 10M12 9.5l-3.4 10"/>`),
+      phone: I(`<path d="M21.5 16.9v2.6a1.8 1.8 0 0 1-2 1.8 17.8 17.8 0 0 1-7.8-2.8 17.6 17.6 0 0 1-5.4-5.4A17.8 17.8 0 0 1 3.5 5.2a1.8 1.8 0 0 1 1.8-2h2.6a1.8 1.8 0 0 1 1.8 1.5c.1.9.3 1.7.6 2.5a1.8 1.8 0 0 1-.4 1.9L8.8 10.2a14.4 14.4 0 0 0 5.4 5.4l1.1-1.1a1.8 1.8 0 0 1 1.9-.4c.8.3 1.6.5 2.5.6a1.8 1.8 0 0 1 1.8 1.9z"/>`),
+      smartphone: I(`<rect x="7.5" y="3" width="9" height="18" rx="2"/><path d="M11 17.8h2"/>`),
+      /* פעולות */
+      plus: I(`<path d="M12 5.5v13M5.5 12h13"/>`),
+      folder: I(`<path d="M3.5 7A1.5 1.5 0 0 1 5 5.5h4.2l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5z"/>`),
+      buildings: I(`<rect x="3.5" y="9" width="7" height="11.5"/><rect x="13.5" y="4" width="7" height="16.5"/><path d="M6 12h2M6 15h2M16 7.5h2M16 11h2M16 14.5h2"/><path d="M2.5 20.5h19"/>`),
+      box: I(`<path d="M3.5 8L12 3.5 20.5 8v8L12 20.5 3.5 16z"/><path d="M3.5 8L12 12.5 20.5 8"/><path d="M12 12.5v8"/>`),
+      download: I(`<path d="M12 3.5V15"/><path d="M7 10.5l5 5 5-5"/><path d="M4.5 19.5h15"/>`),
+      upload: I(`<path d="M12 15V3.5"/><path d="M7 8.5l5-5 5 5"/><path d="M4.5 19.5h15"/>`),
+      close: I(`<path d="M6 6l12 12M18 6L6 18"/>`),
+      "chevron-back": I(`<path d="M9.5 6l6 6-6 6"/>`),
+      lock: I(`<rect x="5.5" y="10.5" width="13" height="9.5" rx="1.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><path d="M12 14.2v2.3"/>`),
+      check: I(`<path d="M5 12.5l4.5 4.5L19 7.5"/>`),
+      alert: I(`<path d="M10.7 4.6L3 17.8a1.5 1.5 0 0 0 1.3 2.2h15.4a1.5 1.5 0 0 0 1.3-2.2L13.3 4.6a1.5 1.5 0 0 0-2.6 0z"/><path d="M12 9.5v4"/><path d="M12 16.6v.1"/>`),
+      book: I(`<path d="M4.5 19.5A2.5 2.5 0 0 1 7 17h12.5"/><path d="M7 2.5H19.5v19H7A2.5 2.5 0 0 1 4.5 19V5A2.5 2.5 0 0 1 7 2.5z"/>`),
+      tour: I(`<circle cx="12" cy="12" r="8.5"/><path d="M15.2 8.8l-1.8 4.6-4.6 1.8 1.8-4.6z"/>`),
+      clipboard: I(`<rect x="5.5" y="4.5" width="13" height="16.5" rx="1.5"/><rect x="9" y="3" width="6" height="3" rx="1"/><path d="M8.5 10.5h7M8.5 14h7M8.5 17.5h4.5"/>`),
+      pin: I(`<path d="M12 21s-6.5-5.2-6.5-10a6.5 6.5 0 0 1 13 0c0 4.8-6.5 10-6.5 10z"/><circle cx="12" cy="10.8" r="2.2"/>`),
+      play: I(`<path d="M8 5.5v13l10.5-6.5z"/>`),
+      rotate: I(`<path d="M3.5 4v5h5"/><path d="M4.8 15a8 8 0 1 0 1.8-8.5L3.5 9"/>`),
+      /* כלי הפינה — גרסת 24px למודאלים */
+      anchor: I(`<circle cx="12" cy="5.5" r="2.2"/><path d="M12 7.7V20"/><path d="M5 13.5a7 7 0 0 0 14 0"/><path d="M8.8 10.2h6.4"/>`),
+      board: I(`<rect x="4" y="4.5" width="16" height="11" rx="1"/><path d="M7.5 8h5M7.5 11h7.5"/><path d="M12 15.5v2.5"/><path d="M12 18l-3.5 3M12 18l3.5 3"/>`),
+      notebook: I(`<rect x="6.5" y="3.5" width="11" height="17" rx="1.5"/><path d="M9.5 3.5v17"/><path d="M12.2 8h3M12.2 11h3"/>`),
+    },
   };
 })();

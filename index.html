@@ -8,6 +8,9 @@
 </head>
 <body>
 
+  <!-- פס סביבה — מוצג בכל המסכים -->
+  <div class="env-strip">סביבת אימון · נתוני דמה — לא לשימוש מבצעי</div>
+
   <!-- ===================== מסך פתיחה: שלוש כניסות ===================== -->
   <section id="screen-landing" class="screen active">
     <div class="landing-head">
@@ -17,19 +20,19 @@
     </div>
     <div class="gates">
       <button class="gate" data-gate="admin">
-        <div class="gate-icon">🛠️</div>
+        <div class="gate-icon" data-icon="settings"></div>
         <h2>מנהל מערכת</h2>
         <p>הזנת תרגילים, תיקיית יישובים וציונים, תיקיית פריטים, תרגילים קיימים</p>
       </button>
       <button class="gate" data-gate="manager">
-        <div class="gate-icon">🎖️</div>
+        <div class="gate-icon" data-icon="users"></div>
         <h2>מנהל מסגרת</h2>
         <p>ניהול חניכים ומסגרות, מעקב ביצועים (יוגדר בהמשך)</p>
       </button>
       <button class="gate trainee" data-gate="trainee">
-        <div class="gate-icon">🎯</div>
+        <div class="gate-icon" data-icon="target"></div>
         <h2>חניך</h2>
-        <p>כאן קורה כל הקסם — כניסה לתרגיל פעיל</p>
+        <p>כניסה לתרגיל פעיל עם קוד תרגיל</p>
       </button>
     </div>
   </section>
@@ -50,35 +53,20 @@
         </div>
         <div class="field">
           <label for="t-code">קוד תרגיל</label>
-          <input id="t-code" type="text" placeholder="לדוגמה: PT-2026-014" autocomplete="off" />
+          <input id="t-code" type="text" class="ltr-field" dir="ltr" placeholder="לדוגמה: PT-2026-014" autocomplete="off" />
         </div>
         <div class="form-error" id="t-error"></div>
         <div class="row-actions">
           <button class="btn btn-primary btn-block" id="t-enter">כניסה לתרגיל</button>
         </div>
-        <button class="link-back" data-back>↩ חזרה למסך הפתיחה</button>
+        <button class="link-back" data-back><span data-icon="chevron-back"></span>חזרה למסך הפתיחה</button>
       </div>
     </div>
   </section>
 
-  <!-- ===================== כניסת מנהל מערכת (שלד) ===================== -->
+  <!-- ===================== כניסת מנהל מערכת ===================== -->
   <section id="screen-admin" class="screen">
-    <div class="form-wrap">
-      <div class="card">
-        <h2>כניסת מנהל מערכת</h2>
-        <p class="sub">פונקציות הניהול ייבנו בשלב הבא</p>
-        <ul style="color:var(--ink-soft); padding-inline-start:20px;">
-          <li>הזנת תרגילים חדשים</li>
-          <li>תיקיית יישובים וציונים</li>
-          <li>תיקיית פריטים</li>
-          <li>תיקיית תרגילים קיימים</li>
-        </ul>
-        <div class="placeholder-note" style="background:#fff7e6;border:1px dashed var(--hfc-orange);border-radius:8px;padding:10px 12px;font-size:.82rem;">
-          שלד בלבד — נחבר כאן את מסכי הניהול אחרי שנגדיר את מבנה הנתונים.
-        </div>
-        <button class="link-back" data-back>↩ חזרה למסך הפתיחה</button>
-      </div>
-    </div>
+    <div id="admin-root" class="admin-root"><!-- נבנה דינמית ע"י app.js --></div>
   </section>
 
   <!-- ===================== כניסת מנהל מסגרת (שלד) ===================== -->
@@ -86,11 +74,9 @@
     <div class="form-wrap">
       <div class="card">
         <h2>כניסת מנהל מסגרת</h2>
-        <p class="sub">נדון על תכולת המסך הזה בהמשך</p>
-        <div class="placeholder-note" style="background:#fff7e6;border:1px dashed var(--hfc-orange);border-radius:8px;padding:10px 12px;font-size:.82rem;">
-          שלד בלבד.
-        </div>
-        <button class="link-back" data-back>↩ חזרה למסך הפתיחה</button>
+        <p class="sub">ניהול חניכים, מסגרות ומעקב ביצועים</p>
+        <div class="placeholder-note"><span data-icon="alert"></span>מסך בהגדרה — ייפתח בגרסה הבאה.</div>
+        <button class="link-back" data-back><span data-icon="chevron-back"></span>חזרה למסך הפתיחה</button>
       </div>
     </div>
   </section>
@@ -106,6 +92,7 @@
         <span class="hud-title" id="hud-title">—</span>
         <span class="hud-meta" id="hud-meta">—</span>
         <span class="spacer"></span>
+        <span class="hud-code" id="hud-code"></span>
         <button class="hud-exit" id="hud-exit">יציאה מהתרגיל</button>
       </div>
 
@@ -135,8 +122,9 @@
   <div class="overlay" id="overlay">
     <div class="modal">
       <div class="modal-head">
-        <span class="m-emoji" id="modal-emoji">📍</span>
+        <span class="m-icon" id="modal-icon"></span>
         <h3 id="modal-title">כותרת</h3>
+        <button class="modal-close" id="modal-close" aria-label="סגירה" data-icon="close"></button>
       </div>
       <div class="modal-body" id="modal-body"></div>
       <div class="modal-foot" id="modal-foot"></div>
