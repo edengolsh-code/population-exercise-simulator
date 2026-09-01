@@ -207,7 +207,7 @@
       icon: "smartphone", title: "רשתות חברתיות",
       bodyHTML: posts.length
         ? `<div class="view-feed">${posts.map((p) =>
-            `<div class="post-card">${p.text ? `<p>${escapeHTML(p.text)}</p>` : ""}${p.image ? `<img src="${p.image}" alt="">` : ""}</div>`).join("")}</div>`
+            `<div class="post-card">${p.text ? `<p>${escapeHTML(p.text)}</p>` : ""}${p.image ? `<img src="${escapeHTML(p.image)}" alt="">` : ""}</div>`).join("")}</div>`
         : emptyNote("לא הוזנו פוסטים לתרגיל זה."),
       actions: [{ label: "סגירה", kind: "ghost" }],
     });
